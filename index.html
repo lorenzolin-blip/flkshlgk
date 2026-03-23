@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SDG Quiz - Homelessness & Mental Health</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+    }
+    .question {
+      margin-bottom: 25px;
+    }
+    button {
+      display: block;
+      margin: 6px 0;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 6px;
+      background: #007BFF;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result {
+      font-weight: bold;
+      margin-top: 8px;
+    }
+    #score {
+      text-align: center;
+      font-size: 22px;
+      margin-top: 25px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>SDGs, Homelessness & Mental Health Quiz</h1>
+
+  <div class="question">
+    <p>1. Why is SDG 3 important for homeless people?</p>
+    <button onclick="checkAnswer(this, true)">It improves access to healthcare and mental health services</button>
+    <button onclick="checkAnswer(this, false)">It focuses only on jobs</button>
+    <button onclick="checkAnswer(this, false)">It reduces housing prices</button>
+    <div class="result"></div>
+  </div>
+
+  <div class="question">
+    <p>2. How does SDG 4 reduce homelessness?</p>
+    <button onclick="checkAnswer(this, true)">It improves education and employment opportunities</button>
+    <button onclick="checkAnswer(this, false)">It provides free housing</button>
+    <button onclick="checkAnswer(this, false)">It eliminates inequality completely</button>
+    <div class="result"></div>
+  </div>
+
+  <div class="question">
+    <p>3. SDG 10 focuses on:</p>
+    <button onclick="checkAnswer(this, true)">Reducing inequalities</button>
+    <button onclick="checkAnswer(this, false)">Building cities</button>
+    <button onclick="checkAnswer(this, false)">Improving sports</button>
+    <div class="result"></div>
+  </div>
+
+  <div class="question">
+    <p>4. SDG 11 is about:</p>
+    <button onclick="checkAnswer(this, true)">Sustainable cities and housing</button>
+    <button onclick="checkAnswer(this, false)">Education systems</button>
+    <button onclick="checkAnswer(this, false)">Healthcare funding</button>
+    <div class="result"></div>
+  </div>
+
+  <div class="question">
+    <p>5. Which SDG target covers universal healthcare?</p>
+    <button onclick="checkAnswer(this, true)">3.8</button>
+    <button onclick="checkAnswer(this, false)">4.4</button>
+    <button onclick="checkAnswer(this, false)">11.1</button>
+    <div class="result"></div>
+  </div>
+
+  <div class="question">
+    <p>6. Which combination best shows SDGs working together?</p>
+    <button onclick="checkAnswer(this, true)">SDG 3 + SDG 11 improve health and housing stability</button>
+    <button onclick="checkAnswer(this, false)">SDG 4 + SDG 10 reduce weather issues</button>
+    <button onclick="checkAnswer(this, false)">SDG 11 replaces healthcare</button>
+    <div class="result"></div>
+  </div>
+
+  <button onclick="showScore()">Submit Quiz</button>
+  <div id="score"></div>
+</div>
+
+<script>
+  let score = 0;
+
+  function checkAnswer(button, isCorrect) {
+    const resultDiv = button.parentElement.querySelector('.result');
+
+    if (resultDiv.innerHTML !== '') return;
+
+    if (isCorrect) {
+      resultDiv.innerHTML = '✅ Correct';
+      score++;
+    } else {
+      resultDiv.innerHTML = '❌ Incorrect';
+    }
+  }
+
+  function showScore() {
+    document.getElementById('score').innerHTML = "Your Score: " + score + "/6";
+  }
+</script>
+
+</body>
+</html>
